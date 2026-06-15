@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.vercel/
+.env
+.env.*
+!.env.example
+*.log
+
+# Patient documents must never be committed
+backend/data/
+
+frontend/test-results/
+frontend/playwright-report/

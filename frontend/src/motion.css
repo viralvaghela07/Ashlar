@@ -1,0 +1,208 @@
+/*
+ * Motion. Each movement here answers a question: where did I go, what changed, is it done?
+ * Nothing loops, nothing moves for decoration, and nothing has to finish before the next press works.
+ * People who ask their device for less motion get none of it (see the end of styles.css).
+ */
+:root {
+  --quick: 140ms;
+  --calm: 260ms;
+  --build: 480ms;
+  --settle: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* The mark */
+.arch {
+  display: block;
+  flex: none;
+  overflow: visible;
+}
+.arch-stone {
+  fill: var(--deep);
+}
+.arch-key {
+  fill: #eaa21f;
+}
+.dark .arch-stone {
+  fill: var(--bone);
+}
+.dark .arch-key {
+  fill: var(--free);
+}
+/* Pointing at the name lifts the keystone: the one part that is yours. */
+.brand .arch-key {
+  transition: translate var(--calm) var(--settle);
+}
+.brand:hover .arch-key {
+  translate: 0 -4px;
+}
+
+/* Something is finished: the arch is built, and the keystone closes it. */
+.arch-build path {
+  animation: stone-in var(--build) var(--settle) backwards;
+}
+.arch-build path:nth-child(2) {
+  animation-delay: 90ms;
+}
+.arch-build path:nth-child(3) {
+  animation-delay: 220ms;
+}
+.arch-build path:nth-child(4) {
+  animation-delay: 310ms;
+}
+.arch-build .arch-key {
+  animation-name: key-in;
+  animation-delay: 620ms;
+}
+@keyframes stone-in {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+@keyframes key-in {
+  from {
+    opacity: 0;
+    translate: 0 -22px;
+  }
+}
+
+/* Where did I go? Forward comes from the right, back from the left. */
+.flow-step {
+  animation: step-forward var(--calm) var(--settle);
+}
+.flow-step[data-way='back'] {
+  animation-name: step-back;
+}
+@keyframes step-forward {
+  from {
+    opacity: 0;
+    translate: 36px 0;
+  }
+}
+@keyframes step-back {
+  from {
+    opacity: 0;
+    translate: -36px 0;
+  }
+}
+.flow-progress i {
+  position: relative;
+  overflow: hidden;
+}
+.flow-progress i::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--green);
+  transform-origin: left;
+  scale: 0 1;
+  transition: scale 420ms var(--settle);
+}
+.flow-progress .on {
+  background: var(--line);
+}
+.flow-progress .on::after {
+  scale: 1 1;
+}
+
+/* Where did this come from? Times unfold under their day, menus out of their button, questions over the page. */
+.times-in {
+  animation: unfold var(--calm) var(--settle);
+}
+@keyframes unfold {
+  from {
+    opacity: 0;
+    translate: 0 -10px;
+  }
+}
+.popover {
+  transform-origin: top right;
+  animation: pop var(--quick) var(--settle);
+}
+.search .popover {
+  transform-origin: top;
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+.dialog::backdrop {
+  animation: dim var(--calm) ease-out;
+}
+@keyframes dim {
+  from {
+    opacity: 0;
+  }
+}
+
+/* What changed? */
+.time,
+.day,
+.choice,
+.toggle button,
+.cell {
+  transition:
+    background-color var(--quick),
+    color var(--quick),
+    box-shadow var(--quick);
+}
+.cell-free:not(.cell-picked) {
+  animation: slot-open var(--calm) ease-out;
+}
+@keyframes slot-open {
+  from {
+    box-shadow: inset 110px 0 0 var(--green);
+  }
+}
+.count {
+  animation: arrive 320ms var(--settle);
+}
+@keyframes arrive {
+  from {
+    scale: 0;
+  }
+}
+.status {
+  animation: dim var(--calm) ease-out;
+}
+.paper-done svg:first-child {
+  animation: arrive 320ms var(--settle);
+}
+details[open] > p {
+  animation: unfold var(--calm) var(--settle);
+}
+
+/* The landing page shows its three ideas once, when they come into view. */
+.art .art-sheet-group {
+  translate: 0 -46px;
+  transition: translate 700ms var(--settle);
+}
+.art .art-sheet-group:nth-child(2) {
+  transition-delay: 90ms;
+}
+.art .art-sheet-group:nth-child(3) {
+  transition-delay: 180ms;
+}
+.art-seen .art-sheet-group {
+  translate: 0 0;
+}
+.art-tick {
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+  transition: stroke-dashoffset 380ms 320ms ease-out;
+}
+.art .art-pick {
+  fill: #fff;
+  transition: fill var(--calm) 120ms;
+}
+.art-seen .art-pick {
+  fill: var(--green);
+}
+.art-seen .art-tick {
+  stroke-dashoffset: 0;
+}
+.key-switch i {
+  transition: translate 300ms var(--settle);
+}
